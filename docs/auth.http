@@ -1,0 +1,25 @@
+################# Register New User #########################
+POST {{apiUrl}}/auth/register HTTP/1.1
+content-type: application/json
+
+{
+    "first_name": "Mobile", 
+    "last_name": "App", 
+    "username": "mobileapp",
+    "password": "123456",
+    "email": "mobile@app.com",
+    "mobile": {
+        "country_code": "+855",
+        "number": "12543678"
+    }
+}
+
+
+################# Login #########################
+POST {{apiUrl}}/auth/login HTTP/1.1
+content-type: application/json
+
+{
+    "username": "mobileapp",
+    "password": "123456"
+}
