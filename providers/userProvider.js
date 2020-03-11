@@ -1,4 +1,7 @@
 const UserModel = require("../models/User");
+const {
+    ObjectId
+} = require('mongodb');
 
 exports.create = (request) => {
     return UserModel.create({
@@ -11,5 +14,11 @@ exports.create = (request) => {
 exports.findByUserName = (username) => {
     return UserModel.findOne({
         username: username
+    })
+};
+
+exports.findByUserId = (id) => {
+    return UserModel.findOne({
+        _id: new ObjectId(id)
     })
 };

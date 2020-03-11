@@ -1,5 +1,5 @@
-const JWT = "0242ac130003";
+const JWTSecrect = "0242ac130003";
 
 module.exports = {
-    JWT
+    JWTSecrect
 };

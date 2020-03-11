@@ -2,11 +2,12 @@ const _ = require('lodash');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 
-const profileProvider = require('../../providers/profileProvider');
-const userProvider = require('../../providers/userProvider');
+const profileProvider = require('../providers/profileProvider');
+const userProvider = require('../providers/userProvider');
+
 const {
-    JWT
-} = require('../../core/constant');
+    JWTSecrect
+} = require('../core/constant');
 
 exports.register = async (req, res) => {
     try {
@@ -63,15 +64,45 @@ exports.login = async (req, res) => {
             user_id: userInfo._id
         };
 
-        const token = await jwt.sign(payload, JWT);
+        const token = await jwt.sign(payload, JWTSecrect);
 
         //update user table
         userInfo.authtoken = token;
         await userInfo.save();
 
-        return res.success('Login success.');
+        const result = {
+            _id: userInfo._id,
+            profile_id: userInfo.profile_id,
+            username: userInfo.username,
+            token: userInfo.authtoken
+        };
+
+        return res.success('Login success.', result);
     } catch (error) {
         console.log('===> Login Error: ', error);
         res.fail(error);
     }
 };
+
+exports.verifyToken = async (req, res, next) => {
+    try {
+        console.log("===> Verifying token...");
+
+        let token = req.header('Authorization');
+        token = token.replace('Bearer', '');
+        console.log("===> Token: ", token);
+
+        const decoded = jwt.verify(token, JWTSecrect);
+
+        //find current user
+        const user = await userProvider.findByUserId(decoded.user_id);
+
+        req.body.user = user;
+
+        return next();
+
+    } catch (error) {
+        console.log('===> Login Error: ', error);
+        res.fail(error);
+    }
+}
