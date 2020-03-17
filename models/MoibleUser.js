@@ -1,7 +1,7 @@
 const mongoose = require("mongoose");
 const Schema = mongoose.Schema;
 
-const UserSchema = new Schema({
+const MobileUserSchema = new Schema({
     profile_id: {
         type: Schema.ObjectId,
         ref: "User"
@@ -22,6 +22,6 @@ const UserSchema = new Schema({
     timestamps: true
 });
 
-const userModel = mongoose.model('users', UserSchema);
+const mobileUserModel = mongoose.model('MobileUsers', MobileUserSchema);
 
-module.exports = userModel;
+module.exports = mobileUserModel;

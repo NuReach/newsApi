@@ -97,7 +97,17 @@ exports.verifyToken = async (req, res, next) => {
         //find current user
         const user = await userProvider.findByUserId(decoded.user_id);
 
-        req.body.user = user;
+        if (_.isEmpty(user))
+            return res.error('', 'User not found.');
+
+        const auth = {
+            _id: user._id,
+            profile_id: user.profile_id,
+            username: user.username,
+            token: user.authtoken
+        };
+
+        req.body.user = auth;
 
         return next();
 

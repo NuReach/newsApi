@@ -1,0 +1,8 @@
+################# Create New Tag #########################
+POST {{apiUrl}}/tag/create HTTP/1.1
+content-type: application/json
+Authorization: {{token}}
+
+{
+    "title": "international"
+}

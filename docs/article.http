@@ -1,0 +1,4 @@
+################# Create News #########################
+GET {{apiUrl}}/article?categoryId=5e6db2666a38af4c144a36d0&page=1&perPage=5 HTTP/1.1
+content-type: application/json
+Authorization: {{token}}
