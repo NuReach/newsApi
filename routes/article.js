@@ -4,6 +4,10 @@ const router = express.Router();
 const articleController = require('../controllers/articleController');
 const authController = require('../controllers/authController');
 
-router.get('/:perPage/:page/:categoryId', authController.verifyToken, articleController.getArticleByCategory);
+router.get(
+  '/',
+  authController.verifyToken,
+  articleController.getArticleByCategory
+);
 
 module.exports = router;
