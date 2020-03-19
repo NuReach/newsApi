@@ -1,13 +1,32 @@
 const ArticleModel = require('../models/Article');
 const ObjectId = require('mongodb').ObjectId;
 
-exports.findByCategory = (categoryId, perPage, page) => {
+exports.findById = (id) => {
+    return ArticleModel.findById(id);
+};
+
+exports.findByIds = (ids) => {
+    const objectIds = [];
+
+    ids.map(id => {
+        objectIds.push(new ObjectId(id));
+    });
+
     return ArticleModel.find({
-            category_id: new ObjectId(categoryId)
+        _id: {
+            $in: objectIds
+        }
+    }).select('title img_title');
+};
+
+exports.findByCategory = (categoryId, page, perPage) => {
+    return ArticleModel.find({
+            category_id: categoryId
         })
-        .skip(perPage * page - perPage)
         .limit(perPage)
+        .skip(perPage * page - perPage)
+        .select('title img_title')
         .sort({
             created_at: 'desc'
-        }).exec();
+        })
 };

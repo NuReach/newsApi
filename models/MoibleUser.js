@@ -19,6 +19,8 @@ const MobileUserSchema = new Schema({
         type: String
     }
 }, {
+    collection: 'MobileUsers'
+}, {
     timestamps: true
 });
 

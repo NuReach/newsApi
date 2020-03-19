@@ -66,11 +66,6 @@ function initResponse(app) {
             });
         };
 
-        if (req.method == "GET") {
-            req.query.limit = req.query.limit ? parseInt(req.query.limit) : 20;
-            req.query.offset = req.query.offset ? parseInt(req.query.offset) : 0;
-        }
-
         req.host = req.headers["host"] || req.connection.remoteAddress || req.socket.remoteAddress || req.connection.socket.remoteAddress;
         req.device_name = req.headers["user-agent"];
 

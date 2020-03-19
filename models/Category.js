@@ -7,6 +7,8 @@ const CategorySchema = new Schema({
         required: true
     }
 }, {
+    collection: 'Categories'
+}, {
     timestamps: true
 });
 
