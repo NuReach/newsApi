@@ -1,12 +1,24 @@
 const JWTSecrect = '0242ac130003';
-const notificationBuilder = (data, topic) => {
+const NotificationTopics = {
+  HOT_NEWS: 'hot-news',
+  LOCAL: 'local-news',
+  INTERNALTION: 'international-news',
+  POLITIC: 'politic-news',
+  TECHNOLOGY: 'technology-news',
+  SPORT: 'sport-news',
+  ENTERTAINMENT: 'entertainment-news'
+};
+const notificationTopicBuilder = (topic, title, message) => {
   return {
-    data,
+    notification: {
+      title,
+      body: message
+    },
     topic,
     android: {
       notification: {
         click_action: 'FLUTTER_NOTIFICATION_CLICK',
-        channelId: Notification_Channel.user
+        channelId: 'sbtnews-asia'
       }
     }
   };
@@ -14,5 +26,6 @@ const notificationBuilder = (data, topic) => {
 
 module.exports = {
   JWTSecrect,
-  notificationBuilder
+  NotificationTopics,
+  notificationTopicBuilder
 };
