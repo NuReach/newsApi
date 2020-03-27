@@ -4,14 +4,18 @@ const articleProvider = require('../providers/articleProvider');
 exports.getArticleById = async (req, res) => {
   try {
     console.log('===> Calling getArticleById...');
+    console.log('Params: ', req.params.id);
 
     const article = await articleProvider.findById(req.params.id);
 
     if (_.isEmpty(article)) return res.success('', 'No Article found.');
 
-    const relatedArticle = await articleProvider.findByIds(
-      _.get(article, 'tags')
-    );
+    const relatedArticleIds = _.get(article, 'tags');
+    let relatedArticle = null;
+
+    if (!_.isEmpty(relatedArticleIds)) {
+      relatedArticle = await articleProvider.findByIds(relatedArticleIds);
+    }
 
     const result = {
       article,
@@ -54,7 +58,9 @@ exports.getArticlesByKeywords = async (req, res) => {
     console.log('===> Calling getArticlesByKeywords');
     console.log('===> query: ', req.query);
 
-    const { keywords } = req.query;
+    const {
+      keywords
+    } = req.query;
 
     const splittedKeywords = keywords.split(' ');
     console.log('Keywords: ', splittedKeywords);
