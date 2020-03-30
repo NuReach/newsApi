@@ -1,0 +1,4 @@
+################# Get Random Ads #########################
+GET {{apiUrl}}/ads/random HTTP/1.1
+content-type: application/json
+Authorization: {{token}}

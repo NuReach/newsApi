@@ -5,7 +5,7 @@ Authorization: {{token}}
 
 
 ################# Get Article By Id #########################
-GET {{apiUrl}}/article/5e7dbb3ce9d28704c21cce92 HTTP/1.1
+GET {{apiUrl}}/article/5e7ccc6dc695620370300d82 HTTP/1.1
 content-type: application/json
 Authorization: {{token}}
 
