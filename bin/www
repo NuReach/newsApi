@@ -4,28 +4,41 @@
  * Module dependencies.
  */
 
-var app = require('../app');
-var debug = require('debug')('express-boilerplate:server');
-var http = require('http');
+const app = require('../app');
+const debug = require('debug')('express-boilerplate:server');
+const http = require('http');
+const https = require('https');
+const fs = require('fs');
 
 /**
  * Get port from environment and store in Express.
  */
-
 var port = normalizePort(process.env.PORT || '3000');
-app.set('port', port);
+let server;
 
-/**
- * Create HTTP server.
- */
+if (process.env.NODE_ENV === "production") {
 
-var server = http.createServer(app);
+  const privateKey = fs.readFileSync('/etc/letsencrypt/live/api.sbtnews.asia/privkey.pem', 'utf8');
+  const certificate = fs.readFileSync('/etc/letsencrypt/live/api.sbtnews.asia/cert.pem', 'utf8');
+  const ca = fs.readFileSync('/etc/letsencrypt/live/api.sbtnews.asia/chain.pem', 'utf8');
+  const credentials = {
+    key: privateKey,
+    cert: certificate,
+    ca: ca
+  };
+
+  server = https.createServer(credentials, app).listen(port);
+
+} else {
+  app.set('port', port);
+  server = http.createServer(app);
+}
 
 /**
  * Listen on provided port, on all network interfaces.
  */
 
-server.listen(port, function(){
+server.listen(port, function () {
   console.log('Listening on port ' + server.address().port);
 });
 server.on('error', onError);
@@ -60,9 +73,9 @@ function onError(error) {
     throw error;
   }
 
-  var bind = typeof port === 'string'
-    ? 'Pipe ' + port
-    : 'Port ' + port;
+  var bind = typeof port === 'string' ?
+    'Pipe ' + port :
+    'Port ' + port;
 
   // handle specific listen errors with friendly messages
   switch (error.code) {
@@ -85,8 +98,8 @@ function onError(error) {
 
 function onListening() {
   var addr = server.address();
-  var bind = typeof addr === 'string'
-    ? 'pipe ' + addr
-    : 'port ' + addr.port;
+  var bind = typeof addr === 'string' ?
+    'pipe ' + addr :
+    'port ' + addr.port;
   debug('Listening on ' + bind);
 }
