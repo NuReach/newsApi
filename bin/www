@@ -27,20 +27,21 @@ if (process.env.NODE_ENV === "production") {
     ca: ca
   };
 
-  server = https.createServer(credentials, app).listen(port);
+  server = https.createServer(credentials, app).listen(port, () => {
+    console.log('Listening on port ' + server.address().port);
+  });
 
 } else {
   app.set('port', port);
   server = http.createServer(app);
+  server.listen(port, function () {
+    console.log('Listening on port ' + server.address().port);
+  });
 }
 
 /**
  * Listen on provided port, on all network interfaces.
  */
-
-server.listen(port, function () {
-  console.log('Listening on port ' + server.address().port);
-});
 server.on('error', onError);
 server.on('listening', onListening);
 
