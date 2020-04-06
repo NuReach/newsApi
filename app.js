@@ -27,8 +27,8 @@ if (process.env.NODE_ENV === "production") {
     ca: ca
   };
 
-  https.createServer(credentials, app).listen(443, () => {
-    console.log('HTTPS Server running on port 443');
+  https.createServer(credentials, app).listen(6060, () => {
+    console.log('HTTPS Server running on port 6060');
   });
   http.createServer(function (req, res) {
     res.writeHead(301, {
