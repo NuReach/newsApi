@@ -5,9 +5,9 @@ content-type: application/json
 {
     "first_name": "Mobile", 
     "last_name": "App", 
-    "username": "mobileapp",
+    "username": "zakuska",
     "password": "123456",
-    "email": "mobile@app.com",
+    "email": "zakuska@app.com",
     "mobile": {
         "country_code": "+855",
         "number": "12543678"
@@ -20,6 +20,6 @@ POST {{apiUrl}}/auth/login HTTP/1.1
 content-type: application/json
 
 {
-    "username": "mobileapp",
+    "username": "zakuska",
     "password": "123456"
 }

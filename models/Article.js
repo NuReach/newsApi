@@ -1,41 +1,45 @@
-const mongoose = require("mongoose");
+const mongoose = require('mongoose');
 const Schema = mongoose.Schema;
 
-const ArticleSchema = new Schema({
+const ArticleSchema = new Schema(
+  {
     title: {
-        type: String,
-        required: true
+      type: String,
+      required: true
     },
     author: {
-        type: String,
-        required: true
+      type: String,
+      required: true
     },
     img_title: {
-        type: String,
-        required: true
+      type: String,
+      required: true
     },
     key_word: {
-        type: String
+      type: Array
     },
     body: {
-        type: String,
-        required: true
+      type: String,
+      required: true
     },
     status: {
-        type: String,
-        required: true,
-        default: 1
+      type: String,
+      required: true,
+      default: 1
     },
     category_id: {
-        type: Schema.ObjectId,
-        ref: 'Category'
+      type: String
     },
     tags: {
-        type: String,
-        value: [String]
+      type: Array
     }
-}, {
+  },
+  {
+    collection: 'Articles'
+  },
+  {
     timestamps: true
-});
+  }
+);
 
 module.exports = mongoose.model('Articles', ArticleSchema);

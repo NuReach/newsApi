@@ -1,0 +1,11 @@
+
+
+################# Send To Topic #########################
+POST {{apiUrl}}/notification/new-article HTTP/1.1
+content-type: application/json
+
+{
+    "topic": "local-news",
+    "title": "hello",
+    "message" : "WOrld"
+}

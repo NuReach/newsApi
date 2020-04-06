@@ -1,4 +1,17 @@
-################# Create News #########################
-GET {{apiUrl}}/article?categoryId=5e6db2666a38af4c144a36d0&page=1&perPage=5 HTTP/1.1
+################# Get Articles #########################
+GET {{apiUrl}}/article?categoryId=5e74c8c596896e2cc06c7062&page=1&perPage=10 HTTP/1.1
 content-type: application/json
+Authorization: {{token}}
+
+
+################# Get Article By Id #########################
+GET {{apiUrl}}/article/5e7ccc6dc695620370300d82 HTTP/1.1
+content-type: application/json
+Authorization: {{token}}
+
+
+
+############### Get Article By Keywords ######################
+GET {{apiUrl}}/article/search?keywords=Local Network HTTP/1.1
+Content-Type: application/json
 Authorization: {{token}}

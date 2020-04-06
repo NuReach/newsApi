@@ -28,7 +28,9 @@ const ProfileSchema = new Schema({
         }
     }
 }, {
+    collation: 'Profiles'
+}, {
     timestamps: true
 });
 
-module.exports = mongoose.model('profiles', ProfileSchema);
+module.exports = mongoose.model('Profiles', ProfileSchema);
