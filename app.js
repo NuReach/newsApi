@@ -2,8 +2,6 @@ const env = require('dotenv').config();
 const path = require("path");
 const routePath = path.resolve("./routes");
 const fs = require("fs");
-const http = require('http');
-const https = require('https');
 const db = require("./core/mongo")();
 const app = require("./core/express")(db);
 const createError = require('http-errors');
@@ -15,27 +13,6 @@ for (const route of routes) {
     const router = require(path.resolve(routePath, fileName));
     app.use(`/api/${fileName}`, router);
   }
-}
-
-if (process.env.NODE_ENV === "production") {
-  const privateKey = fs.readFileSync('/etc/letsencrypt/live/api.sbtnews.asia/privkey.pem', 'utf8');
-  const certificate = fs.readFileSync('/etc/letsencrypt/live/api.sbtnews.asia/cert.pem', 'utf8');
-  const ca = fs.readFileSync('/etc/letsencrypt/live/api.sbtnews.asia/chain.pem', 'utf8');
-  const credentials = {
-    key: privateKey,
-    cert: certificate,
-    ca: ca
-  };
-
-  https.createServer(credentials, app).listen(443, () => {
-    console.log('HTTPS Server running on port 443');
-  });
-  http.createServer(function (req, res) {
-    res.writeHead(301, {
-      "Location": "https://" + req.headers['host'] + req.url
-    });
-    res.end();
-  }).listen(80);
 }
 
 // catch 404 and forward to error handler
