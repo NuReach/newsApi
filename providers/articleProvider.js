@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const ArticleModel = require('../models/Article');
 const ObjectId = require('mongodb').ObjectId;
 
@@ -20,19 +21,33 @@ exports.findByIds = ids => {
 };
 
 exports.findByCategory = (categoryId, page, perPage) => {
+  console.log(
+    'Querying category:',
+    categoryId,
+    'Page:',
+    page,
+    'PerPage:',
+    perPage
+  );
+
   return ArticleModel.find({
-    category_id: categoryId
+    category_id: mongoose.Types.ObjectId(categoryId)
   })
     .limit(perPage)
-    .skip(perPage * page - perPage)
+    .skip((page - 1) * perPage)
     .select('title img_title')
-    .sort({
-      created_at: 'desc'
-    });
+    .sort({ createdAt: -1 }); // Use field name 'createdAt' as per your sample data
 };
 
-exports.findByKeywords = keywords => {
+exports.findByKeywords = async keywords => {
+  console.log(keywords);
+
+  // Ensure keywords is an array
+  if (!Array.isArray(keywords)) {
+    keywords = [keywords];
+  }
+
   return ArticleModel.find({
     key_word: { $in: keywords }
-  });
+  }).sort({ createdAt: -1 }); // optional: newest first
 };

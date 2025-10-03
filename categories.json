@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Politics",
+    "createdAt": { "$date": "2025-09-15T08:00:00Z" },
+    "updatedAt": { "$date": "2025-09-15T08:00:00Z" }
+  },
+  {
+    "name": "Business",
+    "createdAt": { "$date": "2025-09-15T08:05:00Z" },
+    "updatedAt": { "$date": "2025-09-15T08:05:00Z" }
+  },
+  {
+    "name": "Technology",
+    "createdAt": { "$date": "2025-09-15T08:10:00Z" },
+    "updatedAt": { "$date": "2025-09-15T08:10:00Z" }
+  },
+  {
+    "name": "Sports",
+    "createdAt": { "$date": "2025-09-15T08:15:00Z" },
+    "updatedAt": { "$date": "2025-09-15T08:15:00Z" }
+  }
+]

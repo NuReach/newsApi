@@ -1,0 +1,20 @@
+[
+  {
+    "_id": { "$oid": "66c78f12901d8fcc5f9aaa01" },
+    "name": "Technology",
+    "createdAt": { "$date": "2025-09-15T03:00:00Z" },
+    "updatedAt": { "$date": "2025-09-15T03:00:00Z" }
+  },
+  {
+    "_id": { "$oid": "66c78f12901d8fcc5f9aaa02" },
+    "name": "Health",
+    "createdAt": { "$date": "2025-09-15T03:01:00Z" },
+    "updatedAt": { "$date": "2025-09-15T03:01:00Z" }
+  },
+  {
+    "_id": { "$oid": "66c78f12901d8fcc5f9aaa03" },
+    "name": "Sports",
+    "createdAt": { "$date": "2025-09-15T03:02:00Z" },
+    "updatedAt": { "$date": "2025-09-15T03:02:00Z" }
+  }
+]

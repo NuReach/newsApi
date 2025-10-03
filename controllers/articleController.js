@@ -1,5 +1,6 @@
 const _ = require('lodash');
 const articleProvider = require('../providers/articleProvider');
+const { log } = require('winston');
 
 exports.getArticleById = async (req, res) => {
   try {
@@ -33,10 +34,9 @@ exports.getArticleByCategory = async (req, res) => {
   try {
     console.log('===> Calling getArticleByCategory...');
     console.log('===> query: ', req.query);
-
-    const categoryId = req.query.categoryId;
+    const categoryId = req.query.categoryId.trim();
     const page = parseInt(req.query.page) || 1;
-    const perPage = parseInt(req.query.perPage) || 10;
+    const perPage = parseInt(req.query.perPage.trim()) || 10;
 
     const articles = await articleProvider.findByCategory(
       categoryId,
@@ -58,9 +58,7 @@ exports.getArticlesByKeywords = async (req, res) => {
     console.log('===> Calling getArticlesByKeywords');
     console.log('===> query: ', req.query);
 
-    const {
-      keywords
-    } = req.query;
+    const { keywords } = req.query;
 
     const splittedKeywords = keywords.split(' ');
     console.log('Keywords: ', splittedKeywords);

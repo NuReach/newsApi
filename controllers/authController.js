@@ -85,7 +85,7 @@ exports.verifyToken = async (req, res, next) => {
     console.log('Req: ', req.query);
 
     let token = req.header('Authorization');
-    token = token.replace('Bearer', '');
+    token = token.replace('Bearer', '').trim();
     console.log('===> Token: ', token);
 
     const decoded = jwt.verify(token, JWTSecrect);

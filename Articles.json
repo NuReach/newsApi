@@ -1,0 +1,98 @@
+[
+  {
+    "title": "Politics Today 1",
+    "author": "Author 1",
+    "img_title": "https://images.unsplash.com/photo-1581091870625-0d0a0d5c0a7e?fit=crop&w=600&q=80",
+    "key_word": ["politics", "government", "election"],
+    "body": "Breaking political news and analysis for today.",
+    "status": "1",
+    "category_id": "68c78e45901d8fcc5f9defba",
+    "tags": ["66c78f12901d8fcc5f9aaa01"],
+    "createdAt": "2025-09-15T03:00:00Z",
+    "updatedAt": "2025-09-15T03:00:00Z"
+  },
+  {
+    "title": "Politics Today 2",
+    "author": "Author 2",
+    "img_title": "https://images.unsplash.com/photo-1581093448792-8f7fca8b6c01?fit=crop&w=600&q=80",
+    "key_word": ["politics", "policy", "government"],
+    "body": "Political updates and commentary.",
+    "status": "1",
+    "category_id": "68c78e45901d8fcc5f9defba",
+    "tags": ["66c78f12901d8fcc5f9aaa01"],
+    "createdAt": "2025-09-15T03:01:00Z",
+    "updatedAt": "2025-09-15T03:01:00Z"
+  },
+  {
+    "title": "Business Insights 1",
+    "author": "Author 3",
+    "img_title": "https://images.unsplash.com/photo-1556740749-887f6717d7e4?fit=crop&w=600&q=80",
+    "key_word": ["business", "finance", "market"],
+    "body": "Market trends and business updates.",
+    "status": "1",
+    "category_id": "68c78e45901d8fcc5f9defbb",
+    "tags": ["66c78f12901d8fcc5f9aaa02"],
+    "createdAt": "2025-09-15T03:02:00Z",
+    "updatedAt": "2025-09-15T03:02:00Z"
+  },
+  {
+    "title": "Business Insights 2",
+    "author": "Author 4",
+    "img_title": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?fit=crop&w=600&q=80",
+    "key_word": ["business", "corporate", "finance"],
+    "body": "Corporate news and financial reports.",
+    "status": "1",
+    "category_id": "68c78e45901d8fcc5f9defbb",
+    "tags": ["66c78f12901d8fcc5f9aaa02"],
+    "createdAt": "2025-09-15T03:03:00Z",
+    "updatedAt": "2025-09-15T03:03:00Z"
+  },
+  {
+    "title": "Tech Innovations 1",
+    "author": "Author 5",
+    "img_title": "https://images.unsplash.com/photo-1518779578993-ec3579fee39f?fit=crop&w=600&q=80",
+    "key_word": ["technology", "innovation", "gadgets"],
+    "body": "Latest in technology and gadgets.",
+    "status": "1",
+    "category_id": "68c78e45901d8fcc5f9defbc",
+    "tags": ["66c78f12901d8fcc5f9aaa03"],
+    "createdAt": "2025-09-15T03:04:00Z",
+    "updatedAt": "2025-09-15T03:04:00Z"
+  },
+  {
+    "title": "Tech Innovations 2",
+    "author": "Author 6",
+    "img_title": "https://images.unsplash.com/photo-1517430816045-df4b7de165c3?fit=crop&w=600&q=80",
+    "key_word": ["technology", "AI", "software"],
+    "body": "New gadgets and software updates.",
+    "status": "1",
+    "category_id": "68c78e45901d8fcc5f9defbc",
+    "tags": ["66c78f12901d8fcc5f9aaa03"],
+    "createdAt": "2025-09-15T03:05:00Z",
+    "updatedAt": "2025-09-15T03:05:00Z"
+  },
+  {
+    "title": "Sports Highlights 1",
+    "author": "Author 7",
+    "img_title": "https://images.unsplash.com/photo-1521412644187-c49fa049e84d?fit=crop&w=600&q=80",
+    "key_word": ["sports", "football", "basketball"],
+    "body": "Scores and highlights from sports events.",
+    "status": "1",
+    "category_id": "68c78e45901d8fcc5f9defbd",
+    "tags": ["66c78f12901d8fcc5f9aaa04"],
+    "createdAt": "2025-09-15T03:06:00Z",
+    "updatedAt": "2025-09-15T03:06:00Z"
+  },
+  {
+    "title": "Sports Highlights 2",
+    "author": "Author 8",
+    "img_title": "https://images.unsplash.com/photo-1521412644187-2a9a1d5ecf0c?fit=crop&w=600&q=80",
+    "key_word": ["sports", "events", "highlights"],
+    "body": "Updates on football, basketball, and more.",
+    "status": "1",
+    "category_id": "68c78e45901d8fcc5f9defbd",
+    "tags": ["66c78f12901d8fcc5f9aaa04"],
+    "createdAt": "2025-09-15T03:07:00Z",
+    "updatedAt": "2025-09-15T03:07:00Z"
+  }
+]
